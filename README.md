@@ -1,4 +1,4 @@
-# SEGO — MNIST CNN on FPGA
+# MNIST CNN on FPGA
 
 SEGO is a **PYNQ-Z2** inference project that uses a convolutional neural network (CNN) to recognize handwritten digits. [hls4ml](https://github.com/fastmachinelearning/hls4ml) converts the Keras model to hardware, Vitis HLS synthesizes it, and Vivado integrates the CNN IP with the Zynq processing system and DMA. The target is the **Zynq-7020** (`xc7z020clg400-1`), with a **50 MHz** CNN clock.
 
