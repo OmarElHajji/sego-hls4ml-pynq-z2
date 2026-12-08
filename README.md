@@ -12,7 +12,8 @@ flowchart LR
     CNN --> OUT["Adaptateur VHDL — sortie"]
     OUT --> RX["AXI DMA S2MM"]
     RX -->|Scores| DDR
-    PS["Processeur Zynq"] -. AXI-Lite via SmartConnect v1.1 .-> CNN
+    PS["Processeur Zynq"] --> CTRL["SmartConnect AXI-Lite v1.1"]
+    CTRL --> CNN
 ```
 
 Le DMA envoie **784 mots de 32 bits** par image de 28 × 28 pixels. L’adaptateur transmet les 16 bits de poids faible de chaque mot au CNN, au format fixe signé `ap_fixed<16,6>`. Au retour, il envoie **10 scores** au DMA et signale la fin de la trame par `TLAST` sur le dernier score.
